@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Confession ❤️</title>
+    <style>
+        body { 
+            background: linear-gradient(135deg, #ffe6e6, #ffb3c1); 
+            text-align: center; 
+            font-family: Arial, sans-serif; 
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            z-index: 10;
+        }
+        h1 { 
+            color: #d63384; 
+            font-size: 2rem; 
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        .btn-group { 
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+        }
+        button { 
+            padding: 12px 28px; 
+            font-size: 1.1rem; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #yesBtn { 
+            background: #ff4d6d; 
+            color: white; 
+            transition: transform 0.2s;
+        }
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+        #noBtn { 
+            background: #6c757d; 
+            color: white; 
+            position: absolute; 
+            transition: all 0.1s ease; 
+        }
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+            bottom: -10%;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="question">Did you know that my heartbeat goes crazy whenever I see you? 💓</h1>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="nextQuestion()">Yes, I knew it! 😍</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Flirty English questions
+        const questions = [
+            "Do you have any idea how gorgeous your smile is? 😉",
+            "Can you stop being so cute? It's highly distracting! 🙈",
+            "If being beautiful was a crime, would you be serving a life sentence? ⚖️✨",
+            "Will you hold my hand and be mine forever? 💍"
+        ];
+        
+        let index = 0;
+
+        // Function to make 'No' button run away
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 60);
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        // Function to handle 'Yes' click
+        function nextQuestion() {
+            if (index < questions.length) {
+                document.getElementById('question').innerText = questions[index];
+                if(index === questions.length - 1) {
+                    document.getElementById('yesBtn').innerText = "Yes, forever! ❤️";
+                } else {
+                    document.getElementById('yesBtn').innerText = "Hehe, yes! 🙈";
+                }
+                index++;
+            } else {
+                // Final proposal message
+                document.querySelector('.container').innerHTML = `
+                    <h1 style="font-size: 2.5rem;">Yay! I Love You! 🥰💖<br>From today, you are mine! 🔐✨</h1>
+                `;
+                setInterval(createHeart, 150); // Explode with hearts
+            }
+        }
+
+        // Floating hearts function
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
